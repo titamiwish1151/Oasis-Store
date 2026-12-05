@@ -67,7 +67,7 @@
   <div class="notice" style="margin-top:12px;margin-bottom:0" data-i18n="monthFormulaNote">Lãi / Lỗ tháng = Tổng IN tháng − Tổng OUT tháng (gồm bill đã thu và OUT đã thanh toán trong tháng). Tiền đầu tháng lưu theo từng tháng để bạn đối chiếu vốn đầu tháng.</div>
 </div>
 
-<div class="section"><h2 data-i18n="secSummary">Tổng hợp thu chi</h2><span class="pill" data-i18n="pillAutoJson">Tự động từ JSON</span></div><div class="card"><div class="formgrid"><div><div class="small muted" data-i18n="inBreakdownLbl">IN từ bill + khoản thu (ngày xem)</div><b class="value green" id="inBreakdown">0đ</b></div><div><div class="small muted" id="outBreakdownLabel">Tổng OUT đã thanh toán cả tháng (gồm đá)</div><b class="value red" id="outBreakdown">0đ</b><div class="small muted" id="outBreakdownDayNote" style="margin-top:2px"></div></div></div><div class="notice" data-i18n="summaryNotice">STORE cộng dồn toàn bộ tiền OUT (bao gồm tất cả bill đá đã thanh toán) theo tháng trên trang Tổng quan.</div></div>
+<div class="section"><h2 data-i18n="secSummary">Tổng hợp thu chi</h2><span class="pill" data-i18n="pillAutoJson">Tự động từ JSON</span></div><div class="card"><div class="formgrid"><div><div class="small muted" id="inBreakdownLabel">Tổng IN cả tháng (bill + IN)</div><b class="value green" id="inBreakdown">0đ</b></div><div><div class="small muted" id="outBreakdownLabel">Tổng OUT đã thanh toán cả tháng (gồm đá)</div><b class="value red" id="outBreakdown">0đ</b><div class="small muted" id="outBreakdownDayNote" style="margin-top:2px"></div></div></div><div class="notice" data-i18n="summaryNotice">STORE cộng dồn toàn bộ tiền OUT (bao gồm tất cả bill đá đã thanh toán) theo tháng trên trang Tổng quan.</div></div>
 <div class="section"><h2 data-i18n="secPaidOutMonth">Đá & OUT đã thanh toán trong tháng</h2><span class="pill ok" id="paidOutMonthPill">0 khoản</span></div><div class="card" id="paidOutMonthList"></div>
 <div class="section"><h2 data-i18n="secUnpaidOut">Công nợ đá & OUT chưa thanh toán</h2><span class="pill warn" id="unpaidCountPill">0 khoản</span></div><div class="card" id="unpaidList"></div>
 <div class="section"><h2 data-i18n="secRecent">Giao dịch gần đây</h2><button class="btn light" onclick="tab('bills')" data-i18n="btnViewBills">Xem bill</button></div><div class="card" id="recent"></div>
@@ -76,7 +76,7 @@
 <section id="import" class="page hidden"><div class="section"><div><h2 data-i18n="importTitle">Nhận dữ liệu từ quản lý</h2><div class="small muted" data-i18n="importSub">Nhập file JSON được xuất cuối ngày / kết ca</div></div></div><div class="card"><div style="font-size:35px;text-align:center;padding:8px">📥</div><h3 style="text-align:center;margin:0" data-i18n="importBoxTitle">Import báo cáo ngày</h3><p class="muted small" style="text-align:center" data-i18n="importBoxDesc">Chọn file JSON xuất từ quản lý. STORE tự cập nhật dashboard, bill và sổ IN / OUT; không cần nhập lại từng dòng.</p><div class="field"><label data-i18n="importFileLbl">Chọn file JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><button class="btn" style="width:100%" onclick="importPersonal()" data-i18n="btnImportRun">Kiểm tra và nhập dữ liệu</button><div id="importResult" class="notice hide"></div></div><div class="notice" data-i18n="importDupNotice">Chống nhập trùng: mỗi bill và giao dịch có ID riêng. Nếu nhập lại cùng một file, hệ thống sẽ bỏ qua các mục đã nhận trước đó.</div><div class="section"><h2 data-i18n="secImportHistory">Lịch sử nhận dữ liệu</h2></div><div class="card" id="importHistory"></div></section>
 <section id="inventory" class="page hidden"><div class="section"><div><h2 data-i18n="invTitle">Quản lý tồn kho</h2><div class="small muted" data-i18n="invSub">Nhập tồn đầu kỳ, cấu hình định mức và tự trừ khi nhận bill mới</div></div><button class="btn" onclick="openStockIn()" data-i18n="btnStockIn">＋ Nhập / điều chỉnh kho</button></div><div class="grid" style="margin-bottom:12px"><div class="card"><div class="label" data-i18n="lblStockKinds">Tổng mặt hàng</div><div class="value" id="stockKinds">0</div></div><div class="card"><div class="label" data-i18n="lblStockLow">Sắp hết hàng</div><div class="value amber" id="stockLow">0</div></div></div><div class="notice" data-i18n="invNotice">Khi import JSON, STORE chỉ trừ kho cho bill mới chưa từng nhận. Bill được tính một lần để tránh trừ kho lặp khi bạn gửi lại file. Free drink cũng tiêu hao tồn kho. Pool Pass / BBQ Pass không phải hàng tồn kho.</div><div class="section"><h2 data-i18n="secCurrentStock">Số lượng hiện tại</h2><span class="pill" data-i18n="pillAvailStock">Tồn khả dụng</span></div><div class="stock-grid" id="stockRows"></div><div class="section"><h2 data-i18n="secRecipes">Định mức trừ kho theo món bán</h2><div class="small muted" data-i18n="subRecipes">Chọn nguyên liệu / hàng hóa và số lượng tiêu hao cho mỗi món trong bill.</div></div><div class="card"><div id="recipeRows"></div><div class="notice" data-i18n="recipeNotice">Định mức đã cài: chai/lon bán 1 món trừ 1 đơn vị; 1 ly dứa trừ 0,5 trái Dứa; 1 ly cam trừ 6 quả Cam; 1 món Dừa trừ 1 trái. Chanh chưa tự trừ kho theo yêu cầu. Hãy kiểm tra tên món trong bill khớp với tên định mức bên dưới.</div><button class="btn light" onclick="saveRecipes()" data-i18n="btnSaveRecipes">Lưu định mức</button></div><div class="section"><h2 data-i18n="secStockHistory">Lịch sử nhập và xuất kho</h2><div class="recent-controls"><button type="button" class="recent-nav-btn" id="stockRecentPrev" onclick="slideStockRecent(-1)" aria-label="Prev">‹</button><span class="small muted" id="stockRecentCounter">0 / 0</span><button type="button" class="recent-nav-btn" id="stockRecentNext" onclick="slideStockRecent(1)" aria-label="Next">›</button></div></div><div id="stockHistory"></div></section>
 <section id="reports" class="page hidden"><div class="section"><div><h2 data-i18n="repTitle">Báo cáo & sao lưu</h2><div class="small muted" data-i18n="repSub">Dữ liệu lưu trên thiết bị của quán</div></div></div><div class="grid"><div class="card"><div class="label" data-i18n="lblAllBills">Tổng bill đã lưu</div><div class="value" id="allBills">0</div></div><div class="card"><div class="label" data-i18n="lblAllTxns">Giao dịch IN / OUT</div><div class="value" id="allTxns">0</div></div></div><div class="card" style="margin-top:12px"><h3 data-i18n="exportTitle">Xuất báo cáo</h3><p class="small muted" data-i18n="exportSub">CSV có thể mở bằng Excel hoặc Google Sheets.</p><div class="actions"><button class="btn light" onclick="exportCSV()" data-i18n="btnExportCsv">Xuất CSV</button><button class="btn light" onclick="exportJSON()" data-i18n="btnExportJson">Sao lưu toàn bộ JSON</button></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3 data-i18n="restoreTitle">Khôi phục dữ liệu STORE</h3><div class="field"><label data-i18n="restoreFileLbl">Chọn file sao lưu JSON của STORE</label><input id="restoreFile" type="file" accept=".json,application/json,text/plain,*/*" onchange="restoreJSON(event)"></div><div class="actions"><button type="button" class="btn outline" onclick="restoreJSON()" data-i18n="btnRestore">Khôi phục bản sao lưu</button></div><div id="restoreFeedback" class="notice hide"></div></div><div class="notice" data-i18n="repStorageNotice">Quan trọng: dữ liệu nằm trong trình duyệt của thiết bị này. Không xóa dữ liệu website/trình duyệt và hãy sao lưu JSON định kỳ. Bản này chưa tự đồng bộ sang máy khác.</div></section>
-<div class="foot" data-i18n="footText">OASIS STORE v15 · Local offline ledger · Dữ liệu do quán quản lý</div></main><div id="modal"></div>
+<div class="foot" data-i18n="footText">OASIS STORE v16 · Local offline ledger · Dữ liệu do quán quản lý</div></main><div id="modal"></div>
 <script>
 const KEY='oasisStoreV1';const OPENING_KEY='oasisStoreOpeningCashV1';const LANG_KEY='oasisStoreLangV1';
 const I18N={
@@ -91,7 +91,7 @@ const I18N={
     lblOpening:'Tiền đầu tháng',
     openingMonthNote:m=>'Đầu tháng '+m,
     lblIn:'IN · Tiền đã thu',
-    subIn:'Tổng đã thu từ bill và IN',
+    subIn:'Tổng IN cả tháng (bill + IN)',
     lblOut:'OUT · Tiền đã chi (cả tháng)',
     subOutMonth:m=>`Tổng OUT tháng ${m} (gồm đá)`,
     dayOutNote:(d,amt)=>`Riêng ngày ${d}: ${amt}`,
@@ -118,7 +118,7 @@ const I18N={
     openingSaveFail:'Không thể lưu vào bộ nhớ trình duyệt.',
     secSummary:'Tổng hợp thu chi',
     pillAutoJson:'Tự động từ JSON',
-    inBreakdownLbl:'IN từ bill + khoản thu (ngày xem)',
+    inBreakdownLbl:m=>`Tổng IN cả tháng ${m} (bill + IN)`,
     outBreakdownMonth:m=>`Tổng OUT đã thanh toán tháng ${m} (gồm đá)`,
     outBreakdownDay:(d,amt)=>`Riêng ngày ${d}: ${amt}`,
     summaryNotice:'STORE cộng dồn toàn bộ tiền OUT (bao gồm tất cả bill đá đã thanh toán) theo tháng trên trang Tổng quan.',
@@ -239,7 +239,7 @@ const I18N={
     restoreFullOk:'Đã khôi phục bản sao lưu STORE thành công. Đang tải lại...',
     restoreInvalid:'File sao lưu không hợp lệ',
     restoreReadErr:'Không đọc được file sao lưu.',
-    footText:'OASIS STORE v15 · Local offline ledger · Dữ liệu do quán quản lý'
+    footText:'OASIS STORE v16 · Local offline ledger · Dữ liệu do quán quản lý'
   },
   en:{
     brandSub:'Receive JSON · Dashboard · Owner Reports',
@@ -252,7 +252,7 @@ const I18N={
     lblOpening:'Opening Balance (Month)',
     openingMonthNote:m=>'Start of '+m,
     lblIn:'IN · Cash Collected',
-    subIn:'Total collected from bills & IN',
+    subIn:'Monthly total IN (bills + IN)',
     lblOut:'OUT · Paid Expenses (Month)',
     subOutMonth:m=>`Total OUT for ${m} (incl. ice)`,
     dayOutNote:(d,amt)=>`On ${d}: ${amt}`,
@@ -279,7 +279,7 @@ const I18N={
     openingSaveFail:'Unable to save to browser storage.',
     secSummary:'Income & Expense Summary',
     pillAutoJson:'Auto from JSON',
-    inBreakdownLbl:'IN from bills + other income (selected date)',
+    inBreakdownLbl:m=>`Total IN for ${m} (bills + IN)`,
     outBreakdownMonth:m=>`Total paid OUT for ${m} (incl. ice)`,
     outBreakdownDay:(d,amt)=>`On ${d}: ${amt}`,
     summaryNotice:'STORE aggregates all paid OUT expenses (including all paid ice deliveries) by month on the Overview tab.',
@@ -400,7 +400,7 @@ const I18N={
     restoreFullOk:'STORE backup restored successfully. Reloading...',
     restoreInvalid:'Invalid backup file',
     restoreReadErr:'Unable to read backup file.',
-    footText:'OASIS STORE v15 · Local offline ledger · Managed by store owner'
+    footText:'OASIS STORE v16 · Local offline ledger · Managed by store owner'
   }
 };
 let curLang=(()=>{try{return localStorage.getItem(LANG_KEY)==='en'?'en':'vi'}catch(e){return 'vi'}})();
@@ -531,11 +531,10 @@ function renderHome(){
  let d=document.getElementById('reportDate').value||today();
  let mKey=monthKeyOf(d);
  let bs=db.bills.filter(b=>b.date===d);
- let billIn=bs.reduce((s,b)=>s+paidOfBill(b),0);
- let otherIn=sum(d,'in','paid');
+ let monthIn=monthBillIn(mKey)+sumMonth(mKey,'in','paid');
  let dayOut=sum(d,'out','paid');
  let monthOut=sumMonth(mKey,'out','paid');
- document.getElementById('sumIn').textContent=money(billIn+otherIn);
+ document.getElementById('sumIn').textContent=money(monthIn);
  document.getElementById('sumOut').textContent=money(monthOut);
  let subOutEl=document.getElementById('subSumOut');
  if(subOutEl)subOutEl.textContent=t('subOutMonth',mKey);
@@ -553,7 +552,9 @@ function renderHome(){
    cumEl.textContent=allPending.length?t('cumDebtInfo',d,money(dayPendingAmt),totalPendingBags):t('cumDebtZero');
  }
  document.getElementById('sumBills').textContent=bs.length;
- document.getElementById('inBreakdown').textContent=money(billIn+otherIn);
+ document.getElementById('inBreakdown').textContent=money(monthIn);
+ let ibLbl=document.getElementById('inBreakdownLabel');
+ if(ibLbl)ibLbl.textContent=t('inBreakdownLbl',mKey);
  document.getElementById('outBreakdown').textContent=money(monthOut);
  let obLbl=document.getElementById('outBreakdownLabel');
  if(obLbl)obLbl.textContent=t('outBreakdownMonth',mKey);
