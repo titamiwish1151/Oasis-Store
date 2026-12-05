@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123b2b"><title>OASIS STORE</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#17251e;--muted:#718078;--line:#e1e9e3;--green:#176b45;--pale:#e8f4ec;--red:#b83b43;--amber:#95620b;--navy:#123b2b}*{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:linear-gradient(120deg,#123b2b,#24704a);color:white;padding:20px 16px}.topin,.wrap{max-width:1050px;margin:auto}.brand{display:flex;justify-content:space-between;align-items:center}.brand h1{margin:0;letter-spacing:2px;font-size:23px}.brand small{color:#d3e9dc}.top p{margin:8px 0 0;color:#d3e9dc;font-size:13px}.wrap{padding:14px}.nav{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}.nav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:13px;white-space:nowrap;color:#4c5870;font-weight:650;flex:1 1 auto;text-align:center}.nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0;box-shadow:0 4px 16px #183d2810}.label{font-size:12px;color:var(--muted)}.value{font-size:22px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.section{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:19px 0 10px}.section h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:white;font-weight:750}.btn.light{background:var(--pale);color:var(--navy)}.btn.redbtn{background:#fff0f0;color:var(--red)}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #d7e1d9;border-radius:9px;background:white;min-width:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.notice{padding:11px 12px;border-radius:10px;background:#edf5ef;color:#3d5b48;font-size:12px;margin:10px 0}.pill{display:inline-block;border-radius:30px;padding:4px 8px;background:#edf2ee;font-size:11px;font-weight:750}.pill.ok{background:#e6f4eb;color:#176b45}.pill.warn{background:#fff4df;color:#95620b}.pill.bad{background:#fff0f0;color:#b83b43}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f6f9f6;color:#718078;font-size:11px;text-transform:uppercase}tr:last-child td{border:0}.page.hidden{display:none}.empty{text-align:center;padding:25px;color:var(--muted)}.date{max-width:190px}.modalback{position:fixed;inset:0;background:#07180f9c;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:10px}.modal{background:white;border-radius:18px 18px 12px 12px;padding:17px;width:min(620px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0}.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.billrow{padding:12px 0;border-bottom:1px solid var(--line)}.billrow:last-child{border:0}.foot{text-align:center;color:var(--muted);font-size:11px;padding:20px 0}.hide{display:none!important}
+
+.recent-controls{display:inline-flex;align-items:center;gap:6px}
+.recent-nav-btn{width:30px;height:30px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.recent-nav-btn:disabled{opacity:.35;cursor:default}
+.recent-nav-btn:active:not(:disabled){background:#edf1fb}
+.recent-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0;max-width:100%}
+.recent-track::-webkit-scrollbar{display:none}
+.recent-slide{flex:0 0 86%;max-width:100%;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow,0 4px 16px #183d2810);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;min-width:0}
+.recipe-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.recipe-item:last-child{border-bottom:0}
+.recipe-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.recipe-ctrl select{flex:1 1 130px;min-width:0;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.recipe-ctrl input{width:84px;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.move-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.move-row:last-child{border-bottom:0}
+.move-meta{min-width:0;flex:1;overflow-wrap:anywhere}
+.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:white}
+.tablewrap table{min-width:0;width:100%}
+
+
+.stock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.stock-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0;box-shadow:0 4px 16px #183d2810;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.stock-item.low{border-color:#f0c675;background:#fffdf8}
+.stock-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.stock-item-name{font-weight:800;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.stock-item-metrics{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px dashed var(--line)}
+.stock-item-qty{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.stock-item-sub{font-size:12px;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.stock-item-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+@media(min-width:701px){.recent-slide{flex:0 0 320px}}
+@media(max-width:900px){.grid-5{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid,.grid-5,.stock-grid{grid-template-columns:1fr}.value{font-size:19px}.wrap{padding:11px;max-width:100%}.formgrid,.recipe-item{grid-template-columns:1fr}.top{padding:17px 14px}.nav{gap:5px}.nav button{padding:7px 8px;font-size:12px;flex:1 0 22%}.section{flex-wrap:wrap}}
+</style></head><body>
+<header class="top"><div class="topin"><div class="brand"><div><h1>OASIS <span style="font-weight:400">STORE</span></h1><small>Nhận JSON · Dashboard · Báo cáo chủ quán</small></div><span style="font-size:27px">◈</span></div><p id="todayText"></p></div></header>
+<main class="wrap"><nav class="nav" id="nav"><button class="active" data-tab="home">Tổng quan</button><button data-tab="bills">Bill đã nhận</button><button data-tab="import">Nhận dữ liệu</button><button data-tab="inventory">Tồn kho</button><button data-tab="reports">Báo cáo & sao lưu</button></nav>
+<section id="home" class="page">
+<div class="row" style="justify-content:space-between"><div class="field" style="margin:0"><label>Ngày xem</label><input id="reportDate" class="date" type="date" onchange="renderAll()"></div></div>
+
+<div class="grid-5" style="margin-top:12px">
+  <div class="card"><div class="label">Tiền đầu tháng</div><div class="value" id="sumOpening">0đ</div><div class="small muted" id="openingSourceNote">Đầu ca ngày xem</div></div>
+  <div class="card"><div class="label">IN · Tiền đã thu</div><div class="value green" id="sumIn">0đ</div><div class="small muted">Tổng đã thu từ bill và IN</div></div>
+  <div class="card"><div class="label">OUT · Tiền đã chi (cả tháng)</div><div class="value red" id="sumOut">0đ</div><div class="small muted" id="subSumOut">Tổng OUT cả tháng (gồm đá)</div><div class="small muted" id="dayOutNote" style="margin-top:3px"></div></div>
+  <div class="card"><div class="label">Công nợ OUT</div><div class="value amber" id="sumDebt">0đ</div><div class="small muted" id="subSumDebt">Đã ghi, chưa thanh toán</div><div class="small amber" id="cumDebtNote" style="margin-top:4px;font-weight:700"></div></div>
+  <div class="card"><div class="label">Bill đã nhập</div><div class="value" id="sumBills">0</div><div class="small muted">Số bill trong ngày</div></div>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <div class="between">
+    <div><h2 style="margin:0;font-size:17px">Tiền mặt đầu tháng & lãi lỗ tháng</h2><div class="small muted">Chỉ nhập tiền mới vào đầu tháng để theo dõi và tính lãi lỗ theo tháng</div></div>
+    <span class="pill" id="monthPill">Tháng</span>
+  </div>
+  <div class="formgrid" style="align-items:end;margin-top:8px">
+    <div class="field"><label>Số tiền đầu tháng (VND)</label><input id="openingCashInput" type="number" min="0" step="1000" inputmode="numeric" placeholder="Ví dụ: 10.000.000"></div>
+    <div class="field"><button type="button" class="btn" id="saveOpeningCashBtn">Lưu tiền đầu tháng</button></div>
+  </div>
+  <div id="openingCashFeedback" class="notice" role="status" aria-live="polite" style="display:none"></div>
+  <div class="grid" style="margin-top:12px">
+    <div><div class="small muted">Tiền đầu tháng</div><div class="value" id="monthOpeningDisplay">0đ</div></div>
+    <div><div class="small muted">Tổng IN tháng</div><div class="value green" id="monthInDisplay">0đ</div></div>
+    <div><div class="small muted">Tổng OUT tháng</div><div class="value red" id="monthOutDisplay">0đ</div></div>
+    <div><div class="small muted">Lãi / Lỗ tháng (IN − OUT)</div><div class="value" id="monthProfitDisplay">0đ</div></div>
+  </div>
+  <div class="notice" style="margin-top:12px;margin-bottom:0">Lãi / Lỗ tháng = Tổng IN tháng − Tổng OUT tháng (gồm bill đã thu và OUT đã thanh toán trong tháng). Tiền đầu tháng lưu theo từng tháng để bạn đối chiếu vốn đầu tháng.</div>
+</div>
+
+<div class="section"><h2>Tổng hợp thu chi</h2><span class="pill">Tự động từ JSON</span></div><div class="card"><div class="formgrid"><div><div class="small muted">IN từ bill + khoản thu (ngày xem)</div><b class="value green" id="inBreakdown">0đ</b></div><div><div class="small muted" id="outBreakdownLabel">Tổng OUT đã thanh toán cả tháng (gồm đá)</div><b class="value red" id="outBreakdown">0đ</b><div class="small muted" id="outBreakdownDayNote" style="margin-top:2px"></div></div></div><div class="notice">STORE cộng dồn toàn bộ tiền OUT (bao gồm tất cả bill đá đã thanh toán) theo tháng trên trang Tổng quan.</div></div>
+<div class="section"><h2>Đá & OUT đã thanh toán trong tháng</h2><span class="pill ok" id="paidOutMonthPill">0 khoản</span></div><div class="card" id="paidOutMonthList"></div>
+<div class="section"><h2>Công nợ đá & OUT chưa thanh toán</h2><span class="pill warn" id="unpaidCountPill">0 khoản</span></div><div class="card" id="unpaidList"></div>
+<div class="section"><h2>Giao dịch gần đây</h2><button class="btn light" onclick="tab('bills')">Xem bill</button></div><div class="card" id="recent"></div>
+</section>
+<section id="bills" class="page hidden"><div class="section"><div><h2>Bill đã nhận</h2><div class="small muted">Bill được chuyển từ quản lý</div></div><span class="pill" id="billCount">0 bill</span></div><div class="row" style="margin-bottom:10px"><input type="date" id="billDate" class="date" onchange="renderBills()"><input id="billSearch" placeholder="Tìm mã bill / tên khách" style="flex:1;min-width:140px;padding:10px;border:1px solid var(--line);border-radius:9px" oninput="renderBills()"></div><div class="card" id="billRows"></div></section>
+<section id="import" class="page hidden"><div class="section"><div><h2>Nhận dữ liệu từ quản lý</h2><div class="small muted">Nhập file JSON được xuất cuối ngày / kết ca</div></div></div><div class="card"><div style="font-size:35px;text-align:center;padding:8px">📥</div><h3 style="text-align:center;margin:0">Import báo cáo ngày</h3><p class="muted small" style="text-align:center">Chọn file JSON xuất từ quản lý. STORE tự cập nhật dashboard, bill và sổ IN / OUT; không cần nhập lại từng dòng.</p><div class="field"><label>Chọn file JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><button class="btn" style="width:100%" onclick="importPersonal()">Kiểm tra và nhập dữ liệu</button><div id="importResult" class="notice hide"></div></div><div class="notice">Chống nhập trùng: mỗi bill và giao dịch có ID riêng. Nếu nhập lại cùng một file, hệ thống sẽ bỏ qua các mục đã nhận trước đó.</div><div class="section"><h2>Lịch sử nhận dữ liệu</h2></div><div class="card" id="importHistory"></div></section>
+<section id="inventory" class="page hidden"><div class="section"><div><h2>Quản lý tồn kho</h2><div class="small muted">Nhập tồn đầu kỳ, cấu hình định mức và tự trừ khi nhận bill mới</div></div><button class="btn" onclick="openStockIn()">＋ Nhập / điều chỉnh kho</button></div><div class="grid" style="margin-bottom:12px"><div class="card"><div class="label">Tổng mặt hàng</div><div class="value" id="stockKinds">0</div></div><div class="card"><div class="label">Sắp hết hàng</div><div class="value amber" id="stockLow">0</div></div></div><div class="notice">Khi import JSON, STORE chỉ trừ kho cho bill mới chưa từng nhận. Bill được tính một lần để tránh trừ kho lặp khi bạn gửi lại file. Free drink cũng tiêu hao tồn kho. Pool Pass / BBQ Pass không phải hàng tồn kho.</div><div class="section"><h2>Số lượng hiện tại</h2><span class="pill">Tồn khả dụng</span></div><div class="stock-grid" id="stockRows"></div><div class="section"><h2>Định mức trừ kho theo món bán</h2><div class="small muted">Chọn nguyên liệu / hàng hóa và số lượng tiêu hao cho mỗi món trong bill.</div></div><div class="card"><div id="recipeRows"></div><div class="notice">Định mức đã cài: chai/lon bán 1 món trừ 1 đơn vị; 1 ly dứa trừ 0,5 trái Dứa; 1 ly cam trừ 6 quả Cam; 1 món Dừa trừ 1 trái. Chanh chưa tự trừ kho theo yêu cầu. Hãy kiểm tra tên món trong bill khớp với tên định mức bên dưới.</div><button class="btn light" onclick="saveRecipes()">Lưu định mức</button></div><div class="section"><h2>Lịch sử nhập và xuất kho</h2><div class="recent-controls"><button type="button" class="recent-nav-btn" id="stockRecentPrev" onclick="slideStockRecent(-1)" aria-label="Trước">‹</button><span class="small muted" id="stockRecentCounter">0 / 0</span><button type="button" class="recent-nav-btn" id="stockRecentNext" onclick="slideStockRecent(1)" aria-label="Sau">›</button></div></div><div id="stockHistory"></div></section>
+<section id="reports" class="page hidden"><div class="section"><div><h2>Báo cáo & sao lưu</h2><div class="small muted">Dữ liệu lưu trên thiết bị của quán</div></div></div><div class="grid"><div class="card"><div class="label">Tổng bill đã lưu</div><div class="value" id="allBills">0</div></div><div class="card"><div class="label">Giao dịch IN / OUT</div><div class="value" id="allTxns">0</div></div></div><div class="card" style="margin-top:12px"><h3>Xuất báo cáo</h3><p class="small muted">CSV có thể mở bằng Excel hoặc Google Sheets.</p><div class="actions"><button class="btn light" onclick="exportCSV()">Xuất CSV</button><button class="btn light" onclick="exportJSON()">Sao lưu toàn bộ JSON</button></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Khôi phục dữ liệu STORE</h3><div class="field"><label>Chọn file sao lưu JSON của STORE</label><input id="restoreFile" type="file" accept=".json,application/json,text/plain,*/*" onchange="restoreJSON(event)"></div><div class="actions"><button type="button" class="btn outline" onclick="restoreJSON()">Khôi phục bản sao lưu</button></div><div id="restoreFeedback" class="notice hide"></div></div><div class="notice">Quan trọng: dữ liệu nằm trong trình duyệt của thiết bị này. Không xóa dữ liệu website/trình duyệt và hãy sao lưu JSON định kỳ. Bản này chưa tự đồng bộ sang máy khác.</div></section>
+<div class="foot">OASIS STORE v14 · Local offline ledger · Dữ liệu do quán quản lý</div></main><div id="modal"></div>
+<script>
+const KEY='oasisStoreV1';const OPENING_KEY='oasisStoreOpeningCashV1';const today=()=>new Date().toLocaleDateString('en-CA');const money=n=>(Number(n)||0).toLocaleString('vi-VN')+'đ';const uid=()=>('st-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8));const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function norm(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function seedInventory(){return [ ['Huda','lon',0,6],['Blanc 1664','chai/lon',0,6],['Cam','quả',0,5],['Dừa trái','trái',0,5],['Dưa hấu','quả',0,2],['Chanh','quả',0,10],['Coca','chai/lon',0,6],['Coca Light','chai/lon',0,6],['Tonic','chai/lon',0,6],['Soda','chai/lon',0,6],['Somersby táo','chai/lon',0,6],['Somersby Blackberry','chai/lon',0,6],['Suối chai','chai',0,6],['Heineken lon','lon',0,6],['Dứa','trái',0,2] ].map((x,i)=>({id:'inv'+i,name:x[0],unit:x[1],qty:x[2],low:x[3]}))}function defaultRecipes(){return {'Water':{stock:'Suối chai',qty:1},'Coke':{stock:'Coca',qty:1},'Coke Zero':{stock:'Coca Light',qty:1},'Tonic':{stock:'Tonic',qty:1},'Soda':{stock:'Soda',qty:1},'Huda':{stock:'Huda',qty:1},'Bia 1664 Blanc':{stock:'Blanc 1664',qty:1},'Heineken 0% Lager':{stock:'Heineken lon',qty:1},'Somersby Cider Original':{stock:'Somersby táo',qty:1},'Somersby Cider Blackberry':{stock:'Somersby Blackberry',qty:1},'Coconut':{stock:'Dừa trái',qty:1},'Dừa':{stock:'Dừa trái',qty:1},'Pineapple Juice':{stock:'Dứa',qty:0.5},'Pineapple':{stock:'Dứa',qty:0.5},'Nước ép dứa':{stock:'Dứa',qty:0.5},'Orange Juice':{stock:'Cam',qty:6},'Orange':{stock:'Cam',qty:6},'Nước cam':{stock:'Cam',qty:6}}}function fresh(){return{version:2,transactions:[],bills:[],counts:{},imports:[],inventory:seedInventory(),recipes:defaultRecipes(),stockMovements:[],createdAt:new Date().toISOString()}}let db;try{db=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){db=fresh()}db.transactions??=[];db.bills??=[];db.counts??={};db.imports??=[];db.inventory??=seedInventory();db.recipes??=defaultRecipes();db.stockMovements??=[];if(!db.inventory.some(x=>norm(x.name)==='dua'))db.inventory.push({id:uid(),name:'Dứa',unit:'trái',qty:0,low:2});db.recipes={...defaultRecipes(),...db.recipes};function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){console.error(e);return false}}
+function persistOpeningCache(d,amount,updatedAt){try{let extra=JSON.parse(localStorage.getItem(OPENING_KEY)||'{}');extra[d]={opening:Number(amount)||0,updatedAt:updatedAt||new Date().toISOString()};localStorage.setItem(OPENING_KEY,JSON.stringify(extra));return true}catch(e){return false}}
+function tab(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='home')renderHome();if(id==='bills')renderBills();if(id==='import')renderImports();if(id==='inventory')renderInventory();if(id==='reports')renderReports()}document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)tab(b.dataset.tab)});
+
+function paidOfBill(b){
+  const total=Number(b.total)||0;
+  if(Array.isArray(b.payments)&&b.payments.length){
+    const sumPay=b.payments.reduce((s,p)=>s+Number(p.amount||0),0);
+    return b.status==='paid'?Math.min(total||sumPay,sumPay):sumPay;
+  }
+  return Number(b.paidAmount??(b.status==='paid'?total:0));
+}
+function dayBills(d){return db.bills.filter(b=>b.date===d)}
+function billPaidCash(b){if(Array.isArray(b.payments))return b.payments.filter(p=>p.method==='cash').reduce((s,p)=>s+Number(p.amount||0),0);return b.method==='cash'?paidOfBill(b):0}
+function txnEffectiveDate(x){
+  return x&&x.type==='out'&&x.status==='paid'?(x.paidDate||x.date):x.date;
+}
+function sum(d,type,status,method){return db.transactions.filter(x=>txnEffectiveDate(x)===d&&(!type||x.type===type)&&(!status||x.status===status)&&(!method||x.method===method)).reduce((s,x)=>s+Number(x.amount||0),0)}
+function monthKeyOf(d){return String(d||today()).slice(0,7)}
+function getMonthOpeningAmount(mKey){
+  db.monthlyOpening??={};
+  if(db.monthlyOpening[mKey]!==undefined)return Number(db.monthlyOpening[mKey])||0;
+  let matchEntry=Object.entries(db.counts||{}).find(([dt,cnt])=>String(dt).slice(0,7)===mKey&&cnt&&cnt.opening!==undefined);
+  return matchEntry?Number(matchEntry[1].opening)||0:0;
+}
+function sumMonth(mKey,type,status){
+  return db.transactions.filter(x=>String(txnEffectiveDate(x)||'').slice(0,7)===mKey&&(!type||x.type===type)&&(!status||x.status===status)).reduce((s,x)=>s+Number(x.amount||0),0);
+}
+function monthBillIn(mKey){
+  return db.bills.filter(b=>String(b.date||'').slice(0,7)===mKey).reduce((s,b)=>s+paidOfBill(b),0);
+}
+
+function renderOpeningCash(){
+  let d=document.getElementById('reportDate').value||today();
+  let mKey=monthKeyOf(d);
+  let opening=getMonthOpeningAmount(mKey);
+  let mIn=monthBillIn(mKey)+sumMonth(mKey,'in','paid');
+  let mOut=sumMonth(mKey,'out','paid');
+  let profit=mIn-mOut;
+
+  let pill=document.getElementById('monthPill');
+  if(pill)pill.textContent='Tháng '+mKey;
+
+  let input=document.getElementById('openingCashInput');
+  if(input)input.value=opening;
+
+  let sumOp=document.getElementById('sumOpening');
+  if(sumOp)sumOp.textContent=money(opening);
+
+  let srcNote=document.getElementById('openingSourceNote');
+  if(srcNote)srcNote.textContent='Đầu tháng '+mKey;
+
+  let mOpEl=document.getElementById('monthOpeningDisplay');
+  if(mOpEl)mOpEl.textContent=money(opening);
+
+  let mInEl=document.getElementById('monthInDisplay');
+  if(mInEl)mInEl.textContent=money(mIn);
+
+  let mOutEl=document.getElementById('monthOutDisplay');
+  if(mOutEl)mOutEl.textContent=money(mOut);
+
+  let mProfEl=document.getElementById('monthProfitDisplay');
+  if(mProfEl){
+    mProfEl.textContent=(profit>0?'+':'')+money(profit);
+    mProfEl.className='value '+(profit>0?'green':profit<0?'red':'');
+  }
+}
+function showOpeningCashFeedback(message,ok=true){let el=document.getElementById('openingCashFeedback');if(!el)return;el.style.display='block';el.textContent=message;el.style.background=ok?'#e8f4ec':'#fff0f0';el.style.color=ok?'#176b45':'#b83b43'}
+function saveOpeningCash(){
+  let d=document.getElementById('reportDate').value||today();
+  let mKey=monthKeyOf(d);
+  let input=document.getElementById('openingCashInput');
+  let raw=String(input?.value??'').trim();
+  if(raw===''||!Number.isFinite(Number(raw))||Number(raw)<0){showOpeningCashFeedback('Vui lòng nhập số tiền đầu tháng hợp lệ.',false);return}
+  let amount=Number(raw);
+  db.monthlyOpening??={};
+  db.monthlyOpening[mKey]=amount;
+  db.monthlyOpeningUpdatedAt??={};
+  db.monthlyOpeningUpdatedAt[mKey]=new Date().toISOString();
+  let ok=save()&&persistOpeningCache(mKey,amount,db.monthlyOpeningUpdatedAt[mKey]);
+  renderOpeningCash();
+  showOpeningCashFeedback(ok?'Đã lưu tiền mặt đầu tháng '+money(amount)+' cho tháng '+mKey+'.':'Không thể lưu vào bộ nhớ trình duyệt.',ok);
+}
+
+function applyOpeningCashFromImport(payload,fallbackDate){
+  return [];
+}
+
+function renderHome(){
+ let d=document.getElementById('reportDate').value||today();
+ let mKey=monthKeyOf(d);
+ let bs=db.bills.filter(b=>b.date===d);
+ let billIn=bs.reduce((s,b)=>s+paidOfBill(b),0);
+ let otherIn=sum(d,'in','paid');
+ let dayOut=sum(d,'out','paid');
+ let monthOut=sumMonth(mKey,'out','paid');
+ document.getElementById('sumIn').textContent=money(billIn+otherIn);
+ document.getElementById('sumOut').textContent=money(monthOut);
+ let subOutEl=document.getElementById('subSumOut');
+ if(subOutEl)subOutEl.textContent=`Tổng OUT tháng ${mKey} (gồm đá)`;
+ let dayOutNoteEl=document.getElementById('dayOutNote');
+ if(dayOutNoteEl)dayOutNoteEl.textContent=`Riêng ngày ${d}: ${money(dayOut)}`;
+ let allPending=db.transactions.filter(x=>x.type==='out'&&x.status==='pending');
+ let totalPendingAmt=allPending.reduce((s,x)=>s+Number(x.amount||0),0);
+ let totalPendingBags=allPending.reduce((s,x)=>s+(Number(x.qty)||0),0);
+ document.getElementById('sumDebt').textContent=money(totalPendingAmt);
+ let subDebtEl=document.getElementById('subSumDebt');
+ if(subDebtEl)subDebtEl.textContent=allPending.length?`Tổng chưa trả: ${allPending.length} khoản (${totalPendingBags} bao/món)`:'Đã ghi, chưa thanh toán';
+ let cumEl=document.getElementById('cumDebtNote');
+ if(cumEl){
+   let dayPendingAmt=allPending.filter(x=>x.date===d).reduce((s,x)=>s+Number(x.amount||0),0);
+   cumEl.textContent=allPending.length?`Riêng ngày ${d}: ${money(dayPendingAmt)} · Tổng nợ: ${totalPendingBags} bao/món`:'Không còn công nợ chưa trả';
+ }
+ document.getElementById('sumBills').textContent=bs.length;
+ document.getElementById('inBreakdown').textContent=money(billIn+otherIn);
+ document.getElementById('outBreakdown').textContent=money(monthOut);
+ let obLbl=document.getElementById('outBreakdownLabel');
+ if(obLbl)obLbl.textContent=`Tổng OUT đã thanh toán tháng ${mKey} (gồm đá)`;
+ let obDay=document.getElementById('outBreakdownDayNote');
+ if(obDay)obDay.textContent=`Riêng ngày ${d}: ${money(dayOut)}`;
+
+ let paidMonthTxns=db.transactions.filter(x=>x.type==='out'&&x.status==='paid'&&String(txnEffectiveDate(x)||'').slice(0,7)===mKey).sort((a,b)=>String(txnEffectiveDate(b)||'').localeCompare(String(txnEffectiveDate(a)||''))||String(b.date||'').localeCompare(String(a.date||'')));
+ let paidMonthBags=paidMonthTxns.reduce((s,x)=>s+(Number(x.qty)||0),0);
+ let paidPill=document.getElementById('paidOutMonthPill');
+ if(paidPill)paidPill.textContent=`${paidMonthTxns.length} khoản · ${paidMonthBags} bao/món · ${money(monthOut)}`;
+ let paidListEl=document.getElementById('paidOutMonthList');
+ if(paidListEl){
+   paidListEl.innerHTML=paidMonthTxns.length?paidMonthTxns.map(x=>{
+     const eff=txnEffectiveDate(x);
+     const paidNote=(x.paidDate&&x.paidDate!==x.date)?` · Trả ngày ${esc(x.paidDate)}`:'';
+     return `<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.note||'Giao dịch OUT')}</b> <span class="pill ok">Đã trả</span><div class="small muted">Ngày giao: ${esc(x.date)}${paidNote} · ${Number(x.qty)||0} × ${money(x.price)}</div></div><b class="red">-${money(x.amount)}</b></div>`;
+   }).join(''):`<div class="empty">Chưa có khoản OUT nào đã thanh toán trong tháng ${mKey}.</div>`;
+ }
+
+ let rec=[...db.transactions.map(x=>({...x,label:x.note})),...db.bills.map(x=>({date:x.date,type:'sale',amount:paidOfBill(x),label:'Bill '+(x.code||x.id),status:x.status}))].filter(x=>(x.type==='out'&&x.status==='paid'&&x.paidDate?x.paidDate:x.date)===d).sort((a,b)=>String(b.createdAt||b.created||'').localeCompare(String(a.createdAt||a.created||''))).slice(0,10);
+ let pillEl=document.getElementById('unpaidCountPill');
+ if(pillEl)pillEl.textContent=allPending.length+' khoản · '+totalPendingBags+' bao/món';
+ let unpaidEl=document.getElementById('unpaidList');
+ if(unpaidEl){
+   let sortedUnpaid=[...allPending].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+   unpaidEl.innerHTML=sortedUnpaid.length?sortedUnpaid.map(x=>`<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.note||'Giao dịch OUT')}</b> <span class="pill warn">Chưa trả</span><div class="small muted">${esc(x.date)} · ${Number(x.qty)||0} × ${money(x.price)}</div></div><b class="red">-${money(x.amount)}</b></div>`).join(''):'<div class="empty">Không có khoản OUT chưa thanh toán.</div>';
+ }
+ document.getElementById('recent').innerHTML=rec.length?rec.map(x=>`<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.label||'Giao dịch')}</b><div class="small muted">${esc(x.date)} · ${x.type==='in'?'IN':x.type==='out'?'OUT':'Bill bán hàng'}</div></div><b class="${x.type==='out'?'red':'green'}">${x.type==='out'?'-':'+'}${money(x.amount)}</b></div>`).join(''):'<div class="empty">Chưa có dữ liệu ngày này. Hãy nhận file JSON từ quản lý.</div>';
+ renderOpeningCash();
+}
+function renderBills(){let d=document.getElementById('billDate').value,q=document.getElementById('billSearch').value.toLowerCase();let a=[...db.bills].sort((x,y)=>String(y.date).localeCompare(String(x.date))).filter(b=>(!d||b.date===d)&&(`${b.code||''} ${b.customer||''} ${b.id||''}`).toLowerCase().includes(q));document.getElementById('billCount').textContent=a.length+' bill';document.getElementById('billRows').innerHTML=a.length?a.map(b=>{let items=(b.items||[]).map(i=>`${esc(i.name)} × ${i.qty}${i.free?' (Free)':''}`).join(' · ');let paid=paidOfBill(b);return `<div class="billrow"><div class="between"><b>${esc(b.code||b.id||'Bill')}</b><b>${money(b.total)}</b></div><div class="small muted">${esc(b.date)} · ${esc(b.customer||'Khách lẻ')} · ${b.status==='paid'?'Đã thanh toán':b.status==='partial'?'Thanh toán một phần':'Chưa thanh toán'}</div><div class="small" style="margin-top:5px">${items||'Chi tiết món không có trong file'}</div><div class="small muted">Đã thu: ${money(paid)} · ${b.method==='transfer'?'Chuyển khoản':'Tiền mặt / theo phương thức bill'}</div></div>`}).join(''):'<div class="empty">Chưa có bill được nhập.</div>'}
+function mergeImportedTransaction(target,incoming){
+  // Reconcile by stable MANAGEMENT id. A later payment must update the
+  // previously imported pending row, preserving STORE-only fields and stock state.
+  for(const key of ['date','type','note','qty','price','amount','status','method']){
+    if(Object.prototype.hasOwnProperty.call(incoming,key))target[key]=incoming[key];
+  }
+  if(Object.prototype.hasOwnProperty.call(incoming,'paidDate') && incoming.paidDate)target.paidDate=incoming.paidDate;
+  if(Object.prototype.hasOwnProperty.call(incoming,'stockAdd') && incoming.stockAdd)target.stockAdd=incoming.stockAdd;
+  target.lastSyncedAt=new Date().toISOString();
+}
+function importPersonal(){
+  let f=document.getElementById('importFile').files[0];
+  if(!f){alert('Chọn file JSON trước.');return}
+  let r=new FileReader();
+  r.onload=()=>{
+    try{
+      let d=JSON.parse(r.result);
+      if(!Array.isArray(d.bills)||!Array.isArray(d.cash))throw Error('File không đúng định dạng JSON xuất từ quản lý (cần có bills và cash).');
+      let billIds=new Set(db.bills.map(x=>x.id)),txnMap=new Map(db.transactions.filter(x=>x.id).map(x=>[x.id,x]));
+      let addB=0,skipB=0,addT=0,updateT=0,skipT=0,addS=0;
+      const updatedTxnIds=new Set();
+      let inferredDate=d.date||d.bills[0]?.date||d.cash[0]?.date||document.getElementById('reportDate').value||today();
+
+      // allCash is the complete MANAGEMENT ledger. Reconcile existing IDs and
+      // add missing historical rows once, so a paid-later entry is not lost just
+      // because its original delivery date was not in this daily export.
+      if(Array.isArray(d.allCash)){
+        const maxAllowedDate=(d.exportScope==='daily'&&d.date)?String(d.date):'';
+        for(const incoming of d.allCash){
+          if(!incoming?.id)continue;
+          if(maxAllowedDate && incoming.date && String(incoming.date)>maxAllowedDate)continue;
+          const existing=txnMap.get(incoming.id);
+          if(existing){
+            mergeImportedTransaction(existing,incoming);
+            updatedTxnIds.add(incoming.id);
+          }else{
+            const tx={...incoming,source:'personal-import',importedAt:new Date().toISOString()};
+            db.transactions.push(tx);txnMap.set(incoming.id,tx);addT++;
+            if(tx.status==='paid' && addStockFromImport(tx))addS++;
+          }
+        }
+      }
+
+      for(let b of d.bills){
+        if(!b.id||billIds.has(b.id)){skipB++;continue}
+        db.bills.push(b);billIds.add(b.id);addB++;deductBillStock(b);
+      }
+      for(let x of d.cash){
+        if(!x.id){skipT++;continue}
+        const existing=txnMap.get(x.id);
+        if(existing){
+          mergeImportedTransaction(existing,x);
+          updatedTxnIds.add(x.id);
+          continue;
+        }
+        const tx={...x,source:'personal-import',importedAt:new Date().toISOString()};
+        db.transactions.push(tx);txnMap.set(x.id,tx);addT++;
+        if(addStockFromImport(tx))addS++;
+      }
+      if(Array.isArray(d.stockIns)){
+        for(let s of d.stockIns){
+          if(!s.id)continue;
+          const existing=txnMap.get(s.id);
+          if(existing){
+            // Stock-in may have been imported through cash; synchronize payment fields only.
+            mergeImportedTransaction(existing,{...s,type:'out',stockAdd:s.stockAdd||{name:s.stockName,qty:s.qty}});
+            updatedTxnIds.add(s.id);
+            continue;
+          }
+          let tx={id:s.id,date:s.date,paidDate:s.paidDate||'',type:'out',note:s.note,qty:s.qty,price:s.price,amount:s.amount,status:s.status,method:s.method,stockAdd:s.stockAdd||{name:s.stockName,qty:s.qty},source:'personal-import',importedAt:new Date().toISOString()};
+          db.transactions.push(tx);txnMap.set(s.id,tx);addT++;
+          if(addStockFromImport(tx))addS++;
+        }
+      }
+      updateT=updatedTxnIds.size;
+      let openingUpdates=(typeof applyOpeningCashFromImport==='function')?applyOpeningCashFromImport(d,inferredDate):[];
+      let curRep=document.getElementById('reportDate').value;
+      if(inferredDate&&(addB>0||addT>0||updateT>0)&&(!curRep||inferredDate>curRep)){
+        document.getElementById('reportDate').value=inferredDate;
+      }
+      let log={id:uid(),file:f.name,at:new Date().toISOString(),billsAdded:addB,billsSkipped:skipB,txnsAdded:addT,txnsUpdated:updateT,txnsSkipped:skipT,stockAdded:addS,openingUpdates};
+      db.imports.unshift(log);
+      save();
+      let box=document.getElementById('importResult');
+      box.classList.remove('hide');
+      const ledgerWarning=Array.isArray(d.allCash)?'':'<br><b style="color:#b45309">CẢNH BÁO: File JSON không có allCash. Không thể đồng bộ các khoản công nợ cũ không nằm trong cash của ngày xuất. Hãy xuất lại bằng OASIS MANAGEMENT v40.</b>';
+      box.innerHTML=`<b>Đã nhập dữ liệu thành công</b><br>Bill mới: ${addB} · Bill bỏ qua do trùng: ${skipB}<br>Giao dịch mới: ${addT} · Giao dịch đã cập nhật: ${updateT} · Giao dịch bỏ qua: ${skipT}<br>Phiếu hàng nhập đã cộng vào tồn kho: ${addS}${openingUpdates.length?'<br><b>Tiền đầu ca cập nhật:</b> '+esc(openingUpdates.join(', ')):''}${ledgerWarning}`;
+      document.getElementById('importFile').value='';
+      renderAll();
+      renderImports();
+    }catch(e){alert('Không thể nhập file: '+e.message)}
+  };
+  r.readAsText(f);
+}
+function addStockFromImport(tx){
+  let sa=tx&&tx.stockAdd;
+  if(!sa||!sa.name)return false;
+  let qty=Number(sa.qty)||0;
+  if(qty<=0)return false;
+  let targetNorm=norm(sa.name);
+  let stock=db.inventory.find(x=>norm(x.name)===targetNorm);
+  if(!stock){
+    stock={id:uid(),name:String(sa.name).trim(),unit:'cái',qty:0,low:2};
+    db.inventory.push(stock);
+  }
+  stock.qty=Number(stock.qty||0)+qty;
+  db.stockMovements.unshift({
+    id:uid(),
+    date:tx.date||today(),
+    createdAt:new Date().toISOString(),
+    type:'in',
+    stock:stock.name,
+    qty:qty,
+    sourceTxn:tx.id,
+    note:tx.note||`Nhập hàng: +${qty} ${stock.name}`
+  });
+  return true;
+}
+function deductBillStock(b){(b.items||[]).forEach(it=>{let key=Object.keys(db.recipes||{}).find(k=>norm(k)===norm(it.name));let recipe=key&&db.recipes[key];if(!recipe||!recipe.stock)return;let stock=db.inventory.find(x=>x.name===recipe.stock);if(!stock)return;let used=(Number(it.qty)||0)*(Number(recipe.qty)||0);if(used<=0)return;stock.qty=Number(stock.qty||0)-used;db.stockMovements.unshift({id:uid(),date:b.date||today(),createdAt:new Date().toISOString(),type:'sale',stock:stock.name,qty:-used,sourceBill:b.code||b.id,note:`Bill ${b.code||b.id}: ${it.name}${it.free?' (Free)':''}`})})}
+function renderInventory(){let inv=db.inventory||[];document.getElementById('stockKinds').textContent=inv.length;document.getElementById('stockLow').textContent=inv.filter(x=>Number(x.qty)<=Number(x.low)).length;document.getElementById('stockRows').innerHTML=inv.length?inv.map(x=>{const qty=Number(x.qty)||0;const low=Number(x.low)||0;const isLow=qty<=low;return `<div class="stock-item${isLow?' low':''}"><div class="stock-item-top"><div class="stock-item-name">${esc(x.name)}</div><span class="pill ${isLow?'warn':'ok'}">${isLow?'Sắp hết':'Đủ tồn'}</span></div><div class="stock-item-metrics"><div class="stock-item-qty ${isLow?'red':'green'}">${qty} <span class="small muted" style="font-weight:600">${esc(x.unit)}</span></div><div class="stock-item-sub">Ngưỡng cảnh báo: <b>${low}</b> ${esc(x.unit)}</div></div><div class="stock-item-foot"><span class="small muted">Mã: ${esc(x.id)}</span><button class="btn light" style="padding:7px 11px" onclick="editStock('${x.id}')">Sửa</button></div></div>`}).join(''):'<div class="empty">Chưa có mặt hàng tồn kho.</div>';let names=[...new Set([...Object.keys(db.recipes||{}),...db.bills.flatMap(b=>(b.items||[]).map(i=>i.name))])].filter(n=>!['Pool Pass','BBQ Pass'].includes(n));document.getElementById('recipeRows').innerHTML=names.map((n,i)=>{let r=db.recipes[n]||{};return `<div class="recipe-item"><div style="min-width:0;overflow-wrap:anywhere"><b>${esc(n)}</b></div><div class="recipe-ctrl"><select id="recipeStock${i}"><option value="">Không trừ kho</option>${inv.map(x=>`<option value="${esc(x.name)}" ${r.stock===x.name?'selected':''}>${esc(x.name)}</option>`).join('')}</select><input id="recipeQty${i}" type="number" min="0" step="0.1" value="${r.qty??1}" title="Lượng tiêu hao mỗi món"></div></div>`}).join('')||'<div class="empty">Nhận bill trước để cấu hình định mức món bán.</div>';window.recipeNames=names;renderStockHistoryCarousel()}
+function renderStockHistoryCarousel(){
+  const moves=(db.stockMovements||[]).slice(0,60);
+  const byDate=new Map();
+  moves.forEach(m=>{
+    const dk=String(m.date||today());
+    if(!byDate.has(dk))byDate.set(dk,[]);
+    byDate.get(dk).push(m);
+  });
+  const dayGroups=Array.from(byDate.entries()).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14);
+  window._stockRecentCount=dayGroups.length;
+  const el=document.getElementById('stockHistory');
+  if(!el)return;
+  if(!dayGroups.length){
+    el.innerHTML='<div class="card empty">Chưa có biến động kho.</div>';
+  }else{
+    el.innerHTML=`<div class="recent-track" id="stockRecentTrack" onscroll="updateStockRecentCounter()">${dayGroups.map(([dk,items],idx)=>{
+      const rowsHtml=items.map(m=>{
+        const q=Number(m.qty)||0;
+        const kindLabel=m.type==='in'?'Nhập kho':m.type==='sale'?'Xuất theo bill':'Điều chỉnh';
+        return `<div class="move-row"><div class="move-meta"><b style="font-size:13px">${esc(m.stock)}</b><div class="small muted">${kindLabel} · ${esc(m.note||'Điều chỉnh kho')}</div></div><b class="${q<0?'red':'green'}" style="white-space:nowrap;font-size:14px">${q>0?'+':''}${q}</b></div>`;
+      }).join('');
+      return `<div class="recent-slide" data-idx="${idx}"><div class="between"><span class="pill" style="background:var(--navy);color:#fff">${esc(dk)}</span><span class="small muted">${items.length} mục</span></div><div>${rowsHtml}</div></div>`;
+    }).join('')}</div>`;
+  }
+  updateStockRecentCounter();
+}
+function updateStockRecentCounter(){
+  const total=window._stockRecentCount||0;
+  const counter=document.getElementById('stockRecentCounter');
+  const prevBtn=document.getElementById('stockRecentPrev');
+  const nextBtn=document.getElementById('stockRecentNext');
+  const track=document.getElementById('stockRecentTrack');
+  if(!counter)return;
+  if(!total||!track){
+    counter.textContent='0 / 0';
+    if(prevBtn)prevBtn.disabled=true;
+    if(nextBtn)nextBtn.disabled=true;
+    return;
+  }
+  const firstSlide=track.querySelector('.recent-slide');
+  const step=firstSlide?(firstSlide.offsetWidth+10):280;
+  let idx=Math.round(track.scrollLeft/step)+1;
+  if(track.scrollLeft+track.clientWidth>=track.scrollWidth-8)idx=total;
+  idx=Math.max(1,Math.min(total,idx));
+  counter.textContent=`${idx} / ${total}`;
+  if(prevBtn)prevBtn.disabled=track.scrollLeft<=4;
+  if(nextBtn)nextBtn.disabled=(track.scrollLeft+track.clientWidth>=track.scrollWidth-8);
+}
+function slideStockRecent(dir){
+  const track=document.getElementById('stockRecentTrack');
+  if(!track)return;
+  const firstSlide=track.querySelector('.recent-slide');
+  const step=firstSlide?(firstSlide.offsetWidth+10):280;
+  track.scrollBy({left:dir*step,behavior:'smooth'});
+  setTimeout(updateStockRecentCounter,260);
+}
+function saveRecipes(){(window.recipeNames||[]).forEach((n,i)=>{let stock=document.getElementById('recipeStock'+i).value,qty=Number(document.getElementById('recipeQty'+i).value)||0;if(stock&&qty>0)db.recipes[n]={stock,qty};else delete db.recipes[n]});save();renderInventory();alert('Đã lưu định mức trừ kho. Định mức mới áp dụng cho các bill được import từ thời điểm này trở đi.')}
+function openStockIn(){document.getElementById('modal').innerHTML=`<div class="modalback"><div class="modal"><h2>Nhập / điều chỉnh tồn kho</h2><div class="field"><label>Mặt hàng</label><select id="stockPick" onchange="toggleNewStockFields()">${db.inventory.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}<option value="new">＋ Thêm mặt hàng mới</option></select></div><div id="newStockFields" class="hide"><div class="field"><label>Tên mặt hàng mới</label><input id="newStockName" placeholder="Ví dụ: Dứa"></div><div class="field"><label>Đơn vị tính</label><input id="newStockUnit" placeholder="chai, lon, quả, trái..." value="cái"></div><div class="field"><label>Cảnh báo khi tồn bằng hoặc dưới</label><input id="newStockLow" type="number" min="0" step="0.1" value="0"></div></div><div class="field"><label>Số lượng thay đổi (+ nhập thêm, - hao hụt)</label><input id="stockDelta" type="number" step="0.1" placeholder="Ví dụ: 24"></div><div class="field"><label>Ghi chú</label><input id="stockNote" placeholder="Tồn đầu kỳ / nhập hàng / kiểm kê"></div><div class="actions"><button class="btn outline" onclick="closeModal()">Đóng</button><button class="btn" onclick="saveStockDelta()">Lưu tồn kho</button></div></div></div>`}function toggleNewStockFields(){let isNew=document.getElementById('stockPick').value==='new';document.getElementById('newStockFields').classList.toggle('hide',!isNew)}
+function editStock(id){let x=db.inventory.find(x=>x.id===id);if(!x)return;document.getElementById('modal').innerHTML=`<div class="modalback"><div class="modal"><h2>Chỉnh ${esc(x.name)}</h2><div class="field"><label>Tồn hiện tại</label><input id="stockCurrent" type="number" step="0.1" value="${x.qty}"></div><div class="field"><label>Cảnh báo khi tồn bằng hoặc dưới</label><input id="stockLowInput" type="number" step="0.1" value="${x.low}"></div><div class="actions"><button class="btn outline" onclick="closeModal()">Đóng</button><button class="btn" onclick="saveStockEdit('${id}')">Lưu</button></div></div></div>`}
+function saveStockEdit(id){let x=db.inventory.find(x=>x.id===id);if(!x)return;let old=Number(x.qty)||0;x.qty=Number(document.getElementById('stockCurrent').value)||0;x.low=Number(document.getElementById('stockLowInput').value)||0;db.stockMovements.unshift({id:uid(),date:today(),createdAt:new Date().toISOString(),type:'adjust',stock:x.name,qty:x.qty-old,note:'Điều chỉnh kiểm kê'});save();closeModal();renderInventory()}
+function saveStockDelta(){let id=document.getElementById('stockPick').value,delta=Number(document.getElementById('stockDelta').value),note=document.getElementById('stockNote').value.trim()||'Nhập / điều chỉnh kho';if(!Number.isFinite(delta)||delta===0)return alert('Nhập số lượng thay đổi khác 0.');let x=db.inventory.find(x=>x.id===id);if(id==='new'){let name=document.getElementById('newStockName').value.trim(),unit=document.getElementById('newStockUnit').value.trim()||'cái',low=Number(document.getElementById('newStockLow').value)||0;if(!name)return alert('Vui lòng nhập tên mặt hàng.');if(db.inventory.some(y=>norm(y.name)===norm(name)))return alert('Mặt hàng này đã tồn tại. Hãy chọn mặt hàng cũ để nhập thêm.');x={id:uid(),name,unit,qty:0,low};db.inventory.push(x)}if(!x)return alert('Không tìm thấy mặt hàng.');x.qty=Number(x.qty||0)+delta;db.stockMovements.unshift({id:uid(),date:today(),createdAt:new Date().toISOString(),type:delta>0?'in':'adjust',stock:x.name,qty:delta,note});save();closeModal();renderInventory()}
+function closeModal(){document.getElementById('modal').innerHTML=''}
+function renderImports(){let el=document.getElementById('importHistory');el.innerHTML=db.imports.length?db.imports.map(x=>`<div class="billrow"><b>${esc(x.file)}</b><div class="small muted">${new Date(x.at).toLocaleString('vi-VN')}</div><div class="small">+${x.billsAdded} bill · +${x.txnsAdded} giao dịch mới · ${x.txnsUpdated||0} giao dịch cập nhật · Bỏ qua: ${(x.billsSkipped||0)+(x.txnsSkipped||0)}${x.openingUpdates?.length?' · Đầu ca: '+esc(x.openingUpdates.join(', ')):''}</div></div>`).join(''):'<div class="empty">Chưa nhận file nào.</div>'}
+function renderReports(){document.getElementById('allBills').textContent=db.bills.length;document.getElementById('allTxns').textContent=db.transactions.length}
+function renderAll(){renderHome();renderBills();renderReports()}
+async function exportJSON(){
+  const filename='oasis-store-backup-'+today()+'.json';
+  const json=JSON.stringify(db,null,2);
+  try{
+    const file=new File([json],filename,{type:'application/json'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file]});
+      return;
+    }
+  }catch(err){if(err&&err.name==='AbortError')return;}
+  download(filename,json,'application/json');
+}function exportCSV(){let rows=[['date','type','description','quantity','amount','status','method','source']];db.transactions.forEach(x=>rows.push([x.date,x.type,x.note,x.qty,x.amount,x.status,x.method,x.source]));db.bills.forEach(x=>rows.push([x.date,'sale',x.code||x.id,x.people,x.total,x.status,x.method,'personal-import']));let csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('oasis-store-report-'+today()+'.csv',csv,'text/csv;charset=utf-8')}function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}function showRestoreStatus(msg,ok=true){
+  let box=document.getElementById('restoreFeedback');
+  if(!box)return;
+  box.classList.remove('hide');
+  box.innerHTML=esc(msg);
+  box.style.background=ok?'#e8f4ec':'#fff0f0';
+  box.style.color=ok?'#176b45':'#b83b43';
+}
+function restoreJSON(e){
+  let inp=document.getElementById('restoreFile');
+  let f=(e&&e.target&&e.target.files&&e.target.files[0])||(inp&&inp.files&&inp.files[0]);
+  if(!f){
+    if(inp){inp.value='';inp.click();return}
+    showRestoreStatus('Vui lòng chọn file sao lưu JSON của STORE.',false);
+    return;
+  }
+  let r=new FileReader();
+  r.onload=()=>{
+    try{
+      let d=JSON.parse(r.result);
+      if(!d||typeof d!=='object'||(!Array.isArray(d.transactions)&&!Array.isArray(d.bills)&&!Array.isArray(d.inventory))){
+        throw Error('File thiếu cấu trúc dữ liệu STORE');
+      }
+      const isInventoryOnly = d.dataType === 'store-inventory-only' || (!Array.isArray(d.transactions) && !Array.isArray(d.bills) && Array.isArray(d.inventory));
+      if(isInventoryOnly){
+        db.inventory=Array.isArray(d.inventory)&&d.inventory.length?d.inventory:seedInventory();
+        db.recipes=d.recipes&&typeof d.recipes==='object'?{...defaultRecipes(),...d.recipes}:db.recipes;
+        db.stockMovements=Array.isArray(d.stockMovements)?d.stockMovements:db.stockMovements;
+        save();
+        showRestoreStatus('Đã khôi phục dữ liệu tồn kho thành công (giữ nguyên bill & giao dịch hiện có). Đang tải lại...',true);
+      }else{
+        d.transactions=Array.isArray(d.transactions)?d.transactions:[];
+        d.bills=Array.isArray(d.bills)?d.bills:[];
+        d.counts=d.counts&&typeof d.counts==='object'?d.counts:{};
+        d.imports=Array.isArray(d.imports)?d.imports:[];
+        d.inventory=Array.isArray(d.inventory)&&d.inventory.length?d.inventory:seedInventory();
+        d.recipes=d.recipes&&typeof d.recipes==='object'?{...defaultRecipes(),...d.recipes}:defaultRecipes();
+        d.stockMovements=Array.isArray(d.stockMovements)?d.stockMovements:[];
+        d.monthlyOpening=d.monthlyOpening&&typeof d.monthlyOpening==='object'?d.monthlyOpening:{};
+        db=d;
+        save();
+        showRestoreStatus('Đã khôi phục bản sao lưu STORE thành công. Đang tải lại...',true);
+      }
+      setTimeout(()=>location.reload(),250);
+    }catch(err){
+      showRestoreStatus('File sao lưu không hợp lệ: '+(err.message||''),false);
+      alert('File sao lưu không hợp lệ.');
+    }
+  };
+  r.onerror=()=>{
+    showRestoreStatus('Không đọc được file sao lưu.',false);
+  };
+  r.readAsText(f);
+}
+document.getElementById('saveOpeningCashBtn').addEventListener('click',saveOpeningCash);
+try{db.monthlyOpening??={};let oc=JSON.parse(localStorage.getItem(OPENING_KEY)||'{}');Object.entries(oc).forEach(([k,v])=>{if(v&&Number.isFinite(Number(v.opening))){if(k.length===7&&db.monthlyOpening[k]===undefined)db.monthlyOpening[k]=Number(v.opening);else if(k.length===10){let mk=k.slice(0,7);if(db.monthlyOpening[mk]===undefined)db.monthlyOpening[mk]=Number(v.opening)}}})}catch(e){}
+document.getElementById('todayText').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('reportDate').value=today();
+document.getElementById('billDate').value='';
+renderAll();
+</script></body></html>
